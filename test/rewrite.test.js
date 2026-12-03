@@ -123,3 +123,33 @@ test("orange_request_header: 强制 Accept-Encoding=identity 以避免 gzip 导�
   assert.equal(done.headers["Accept-Encoding"], "identity");
 });
 
+test("Adblock4limbo: suppresses its notice without stopping ad removal or website dialogs", () => {
+  const config = fs.readFileSync(path.join(__dirname, "../QxRewrite.conf"), "utf8");
+  const rule = config.split("\n").find((line) => line.includes(" url response-body ") && line.includes("showLimboAdNotice"));
+  assert.ok(rule, "Missing targeted notice rewrite");
+  assert.ok(config.match(/^hostname\s*=\s*(.+)$/m)[1].split(",").map((host) => host.trim()).includes("limbopro.com"));
+  const [, urlPattern, pattern, replacement] = rule.match(/^(\S+) url response-body (.+) response-body (.+)$/);
+  const matches = new RegExp(urlPattern);
+  assert.ok(matches.test("https://limbopro.com/Adguard/Adblock4limbo.function.js"));
+  assert.ok(matches.test("https://limbopro.com/Adguard/Adblock4limbo.function.js?v=2"));
+  for (const url of [
+    "https://limbopro.com/Adguard/Adblock4limbo.user.js",
+    "https://example.com/Adguard/Adblock4limbo.function.js",
+    "https://limbopro.com/Adguard/Adblock4limbo.function.js.backup",
+  ]) assert.equal(matches.test(url), false);
+  const source = `
+    function showLimboAdNotice() { notices++; }
+    function removeAds() { adsRemaining = 0; }
+    showLimboAdNotice();
+    removeAds();
+    alert("website dialog");
+    showLimboAdNotice();
+  `;
+  const body = source.replace(new RegExp(pattern, "g"), replacement);
+  const dialogs = [];
+  const page = { notices: 0, adsRemaining: 3, alert: (message) => dialogs.push(message) };
+  vm.runInNewContext(body, page);
+  assert.equal(page.notices, 0);
+  assert.equal(page.adsRemaining, 0);
+  assert.deepEqual(dialogs, ["website dialog"]);
+});
