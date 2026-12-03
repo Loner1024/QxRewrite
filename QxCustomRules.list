@@ -1,0 +1,43 @@
+# Quantumult X 分流规则：ClashMac 自定义规则
+# 来源：ClashMac profiles/self.yaml 的「自定义直连规则 (最高优先级)」与 Gemini 段
+# 用法：设置 → 分流 → 规则 → 资源，添加本文件的 raw 链接
+# 策略：DIRECT / PROXY 为 QX 内置策略；🇺🇲 美国节点 需要同名策略组，
+#       QX 找不到时会自动补一个以该名字命名的策略组，进去选美国节点即可。
+
+# ---- 强制直连 ----
+HOST-SUFFIX, my.microsoftpersonalcontent.com, DIRECT
+HOST, xiaoe-agent-ecosystem-gateway-master.xiaoe-agent-ecosystem-gateway.svc.cluster.local, DIRECT
+HOST-SUFFIX, local, DIRECT
+HOST-SUFFIX, lan, DIRECT
+HOST-SUFFIX, localhost, DIRECT
+HOST-SUFFIX, xiaoe-tools.com, DIRECT
+HOST-SUFFIX, xiaoe-tech.com, DIRECT
+HOST-SUFFIX, xiaoe-conf.com, DIRECT
+HOST-SUFFIX, xiaoeknow.com, DIRECT
+HOST-SUFFIX, citv.cn, DIRECT
+HOST-SUFFIX, uniix-axonhub.zeabur.app, DIRECT
+IP-CIDR, 127.0.0.0/8, DIRECT
+IP-CIDR, 192.168.5.0/24, DIRECT
+IP-CIDR, 192.168.106.0/24, DIRECT
+IP-CIDR, 47.80.63.198/32, DIRECT
+
+# ---- 强制走代理 ----
+HOST-SUFFIX, getdesign.md, PROXY
+HOST-SUFFIX, xth12138.workers.dev, PROXY
+HOST-SUFFIX, api.b.ai, PROXY
+HOST-SUFFIX, linkedin.com, PROXY
+
+# ---- Gemini / Google AI：固定走美国节点 ----
+HOST-SUFFIX, gemini.google.com, 🇺🇲 美国节点
+HOST-SUFFIX, bard.google.com, 🇺🇲 美国节点
+HOST-SUFFIX, aistudio.google.com, 🇺🇲 美国节点
+HOST-SUFFIX, makersuite.google.com, 🇺🇲 美国节点
+HOST-SUFFIX, notebooklm.google.com, 🇺🇲 美国节点
+HOST-SUFFIX, generativelanguage.googleapis.com, 🇺🇲 美国节点
+HOST-SUFFIX, cloudcode-pa.googleapis.com, 🇺🇲 美国节点
+HOST-SUFFIX, aiplatform.googleapis.com, 🇺🇲 美国节点
+HOST-SUFFIX, content-push.googleapis.com, 🇺🇲 美国节点
+HOST-SUFFIX, alkalimakersuite-pa.clients6.google.com, 🇺🇲 美国节点
+HOST-SUFFIX, ai.google.dev, 🇺🇲 美国节点
+HOST-SUFFIX, deepmind.google, 🇺🇲 美国节点
+HOST-SUFFIX, deepmind.com, 🇺🇲 美国节点
