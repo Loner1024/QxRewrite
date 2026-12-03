@@ -2,3 +2,7 @@ example
 
 # Amp orb portal state
 .amp/portals/*
+node_modules/
+.wrangler/
+.dev.vars*
+.env*

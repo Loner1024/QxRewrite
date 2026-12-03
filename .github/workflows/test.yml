@@ -20,5 +20,11 @@ jobs:
         with:
           node-version: 24
 
+      - name: Install Worker test tools
+        run: npm ci --prefix worker
+
       - name: Run tests
         run: node --test
+
+      - name: Check Worker bundle
+        run: npm run check --prefix worker
