@@ -41,3 +41,18 @@ HOST-SUFFIX, alkalimakersuite-pa.clients6.google.com, 🇺🇲 美国节点
 HOST-SUFFIX, ai.google.dev, 🇺🇲 美国节点
 HOST-SUFFIX, deepmind.google, 🇺🇲 美国节点
 HOST-SUFFIX, deepmind.com, 🇺🇲 美国节点
+
+# ---- Antigravity：地区限制，固定走美国节点 ----
+HOST-SUFFIX, antigravity.google, 🇺🇲 美国节点
+HOST-SUFFIX, antigravity.google.com, 🇺🇲 美国节点
+HOST-SUFFIX, antigravity-unleash.goog, 🇺🇲 美国节点
+HOST-SUFFIX, antigravity-cli-auto-updater-974169037036.us-central1.run.app, 🇺🇲 美国节点
+HOST-SUFFIX, antigravity-hub-auto-updater-974169037036.us-central1.run.app, 🇺🇲 美国节点
+HOST-SUFFIX, aicode.googleapis.com, 🇺🇲 美国节点
+HOST-SUFFIX, daily-cloudcode-pa.googleapis.com, 🇺🇲 美国节点
+HOST-SUFFIX, daily-cloudcode-pa.sandbox.googleapis.com, 🇺🇲 美国节点
+HOST-SUFFIX, businessaicode.googleapis.com, 🇺🇲 美国节点
+HOST-SUFFIX, businessaicode.us.rep.googleapis.com, 🇺🇲 美国节点
+HOST-SUFFIX, aiplatform.us.rep.googleapis.com, 🇺🇲 美国节点
+HOST-SUFFIX, discoveryengine.googleapis.com, 🇺🇲 美国节点
+HOST-SUFFIX, us-discoveryengine.googleapis.com, 🇺🇲 美国节点
