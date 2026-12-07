@@ -7,6 +7,7 @@ const template = fs.readFileSync(path.join(__dirname, "../QuantumultX.conf"), "u
 const token = "0123456789abcdef".repeat(4);
 const privateValues = {
   SERVER_REMOTE: "https://nodes.example/secret, tag=Primary, opt-parser=true, enabled=true\nhttps://backup.example/secret, tag=Backup, enabled=false",
+  DOH_SERVER: "https://dns.example/private/dns-query",
   MITM_PASSPHRASE: "test-$&-password",
   MITM_P12: "TEST-CERTIFICATE-NOT-A-REAL-KEY",
 };
@@ -65,6 +66,7 @@ test("subscription: bad secrets fail closed without exposing credentials or read
     {}, { ...env, SUBSCRIPTION_TOKEN: "" }, { ...env, PRIVATE_CONFIG: "{" },
     { ...env, PRIVATE_CONFIG: "null" },
     { ...env, PRIVATE_CONFIG: JSON.stringify({ ...privateValues, MITM_P12: "" }) },
+    { ...env, PRIVATE_CONFIG: JSON.stringify({ ...privateValues, DOH_SERVER: "http://dns.example" }) },
     { ...env, PRIVATE_CONFIG: JSON.stringify({ ...privateValues, MITM_PASSPHRASE: "x\n[policy]" }) },
     { ...env, PRIVATE_CONFIG: JSON.stringify({ ...privateValues, SERVER_REMOTE: "[policy]\nstatic=bad,direct" }) },
   ]) {
@@ -79,6 +81,7 @@ test("subscription: bad secrets fail closed without exposing credentials or read
 test("subscription: upstream failures and invalid templates never become a successful empty profile", async (t) => {
   for (const invalid of [
     "", "<html>GitHub unavailable</html>", template.replace("{{SERVER_REMOTE}}", ""),
+    template.replace("{{DOH_SERVER}}", "{{UNKNOWN}}"),
     template + "\n[policy]\nstatic=bad,direct\n",
     template.replace("[server_remote]", "[wrong_section]"),
     template.replace("{{SERVER_REMOTE}}", "{{SERVER_REMOTE}}\n{{SERVER_REMOTE}}"),
@@ -108,6 +111,7 @@ test("subscription: template keeps private fields as slots, policy references re
   assert.equal(sections.server_remote.trim(), "{{SERVER_REMOTE}}");
   assert.match(sections.mitm, /^passphrase = \{\{MITM_PASSPHRASE\}\}$/m);
   assert.match(sections.mitm, /^p12 = \{\{MITM_P12\}\}$/m);
+  assert.match(sections.dns, /^doh-server=\{\{DOH_SERVER\}\}$/m);
   const policies = new Set(["direct", "proxy", "reject"]);
   const definitions = sections.policy.trim().split("\n").map((line) => line.slice(line.indexOf("=") + 1).split(",").map((x) => x.trim()));
   for (const [name] of definitions) {

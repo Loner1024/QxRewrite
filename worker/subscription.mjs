@@ -1,5 +1,6 @@
 const templateURL = "https://raw.githubusercontent.com/Loner1024/QxRewrite/master/QuantumultX.conf";
 const slots = {
+  DOH_SERVER: ["dns", "doh-server={{DOH_SERVER}}"],
   SERVER_REMOTE: ["server_remote", "{{SERVER_REMOTE}}"],
   MITM_PASSPHRASE: ["mitm", "passphrase = {{MITM_PASSPHRASE}}"],
   MITM_P12: ["mitm", "p12 = {{MITM_P12}}"],
@@ -42,6 +43,7 @@ function privateConfig(json) {
       throw new Error("Invalid private setting");
     }
   }
+  if (new URL(values.DOH_SERVER).protocol !== "https:") throw new Error("Invalid DNS URL");
   for (const line of values.SERVER_REMOTE.split("\n")) {
     if (new URL(line.split(",")[0]).protocol !== "https:") throw new Error("Invalid subscription URL");
   }

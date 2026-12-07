@@ -11,6 +11,7 @@ test("subscription: renders and refreshes policies in the Workers runtime", asyn
   const token = "3b".repeat(32);
   const values = {
     SERVER_REMOTE: "https://nodes.example/private, tag=Primary, enabled=true",
+    DOH_SERVER: "https://dns.example/private/dns-query",
     MITM_PASSPHRASE: "runtime-$&-password",
     MITM_P12: "RUNTIME-FAKE-CERTIFICATE",
   };
