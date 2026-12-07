@@ -24,6 +24,7 @@ IP-CIDR, 47.80.63.198/32, DIRECT
 # ---- 强制走代理 ----
 HOST-SUFFIX, getdesign.md, PROXY
 HOST-SUFFIX, xth12138.workers.dev, PROXY
+HOST-SUFFIX, uniix.link, PROXY
 HOST-SUFFIX, api.b.ai, PROXY
 HOST-SUFFIX, linkedin.com, PROXY
 

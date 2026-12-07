@@ -31,7 +31,9 @@
 
 3. 运行 `npm run check` 检查打包。确认公开模板已推送到 `master`。
 4. 在 `worker` 目录运行 `npx wrangler deploy --secrets-file ../.amp/in/secrets.json`。部署前确认所选 Cloudflare 账号。
-5. 组合订阅地址：`https://<Worker 域名>/profile.conf?token=<SUBSCRIPTION_TOKEN>`。只使用 HTTPS。将地址保存到私有位置，再移除临时 Secrets 文件。
+5. 组合订阅地址：`https://qx.uniix.link/profile.conf?token=<SUBSCRIPTION_TOKEN>`。只使用 HTTPS。将地址保存到私有位置，再移除临时 Secrets 文件。
+
+Worker 同时绑定自定义域名 `qx.uniix.link`（Cloudflare Worker Custom Domain），用于避开 `workers.dev` 被 DNS 污染或不可达的情况；`workers.dev` 地址仍保留。自定义域名的 DNS 记录和证书由 Cloudflare 自动管理。
 6. 备份两台设备当前配置，在 QX 中关联该地址。选择“关联配置”，不要只做一次性下载导入。
 7. 更新资源，检查地区组中的节点、常用网站的请求记录，以及 MITM 证书信任状态。证书信任需要分别在两台设备上配置。
 
