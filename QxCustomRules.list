@@ -10,10 +10,10 @@ HOST, xiaoe-agent-ecosystem-gateway-master.xiaoe-agent-ecosystem-gateway.svc.clu
 HOST-SUFFIX, local, DIRECT
 HOST-SUFFIX, lan, DIRECT
 HOST-SUFFIX, localhost, DIRECT
-HOST-SUFFIX, xiaoe-tools.com, DIRECT
-HOST-SUFFIX, xiaoe-tech.com, DIRECT
-HOST-SUFFIX, xiaoe-conf.com, DIRECT
-HOST-SUFFIX, xiaoeknow.com, DIRECT
+HOST-SUFFIX, xiaoe-tools.com, DIRECT, via-interface=utun4
+HOST-SUFFIX, xiaoe-tech.com, DIRECT, via-interface=utun4
+HOST-SUFFIX, xiaoe-conf.com, DIRECT, via-interface=utun4
+HOST-SUFFIX, xiaoeknow.com, DIRECT, via-interface=utun4
 HOST-SUFFIX, citv.cn, DIRECT
 HOST-SUFFIX, uniix-axonhub.zeabur.app, DIRECT
 IP-CIDR, 127.0.0.0/8, DIRECT
