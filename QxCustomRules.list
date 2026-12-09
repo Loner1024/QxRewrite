@@ -31,6 +31,18 @@ HOST-SUFFIX, linkedin.com, PROXY
 # ---- Gemini / Google AI：固定走美国节点 ----
 HOST-SUFFIX, gemini.google.com, 🇺🇲 美国节点
 HOST-SUFFIX, bard.google.com, 🇺🇲 美国节点
+HOST, antigravity.googleapis.com, 🇺🇲 美国节点
+HOST, antigravity-pa.googleapis.com, 🇺🇲 美国节点
+HOST, jnn-pa.googleapis.com, 🇺🇲 美国节点
+HOST, aida.googleapis.com, 🇺🇲 美国节点
+HOST, aicode.googleapis.com, 🇺🇲 美国节点
+HOST, daily-cloudcode-pa.googleapis.com, 🇺🇲 美国节点
+HOST, daily-cloudcode-pa.sandbox.googleapis.com, 🇺🇲 美国节点
+HOST, cloudcode-pa.googleapis.com, 🇺🇲 美国节点
+HOST, businessaicode.googleapis.com, 🇺🇲 美国节点
+HOST, aiplatform.googleapis.com, 🇺🇲 美国节点
+HOST, generativelanguage.googleapis.com, 🇺🇲 美国节点
+HOST, aistudio.google.com, 🇺🇲 美国节点
 HOST-SUFFIX, aistudio.google.com, 🇺🇲 美国节点
 HOST-SUFFIX, makersuite.google.com, 🇺🇲 美国节点
 HOST-SUFFIX, notebooklm.google.com, 🇺🇲 美国节点
