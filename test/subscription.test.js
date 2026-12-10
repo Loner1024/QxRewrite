@@ -51,7 +51,7 @@ test("subscription: renders current GitHub policies with private settings, never
   checkPrivateResponse(res);
   const body = await res.text();
   for (const value of Object.values(privateValues)) assert.ok(body.includes(value));
-  assert.ok(body.includes("url-latency-benchmark=🇺🇲 美国节点, server-tag-regex=^US-"));
+  assert.ok(body.includes("static=🇺🇲 美国节点, server-tag-regex=^US-"));
   assert.ok(!body.includes("{{"));
   assert.ok(!body.includes(token));
   latest = template.replace("server-tag-regex=^JP-", "server-tag-regex=^JP-Fixed-");
